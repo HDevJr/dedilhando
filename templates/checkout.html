@@ -1,0 +1,94 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Checkout – Dedilhando</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+</head>
+<body class="co-body">
+  <section class="co-card" role="dialog" aria-modal="true" aria-labelledby="co-title">
+    <header class="co-head">
+      <h1 id="co-title">Pagamento</h1>
+      <p class="co-sub">Finalize o pagamento para liberar o PDF das aulas.</p>
+    </header>
+    <ul class="co-items">
+      <li class="co-item">
+        <div>
+          <strong>Pacote PDF – Aulas Iniciante</strong><br>
+          <small>Toda documentação das aulas (PDF)</small>
+        </div>
+        <span class="co-price">R$ 19,90</span>
+      </li>
+    </ul>
+    <div class="co-total">
+      <span>Total:</span>
+      <strong id="coTotal">R$ 19,90</strong>
+    </div>
+
+    <!-- método de pagamento -->
+    <div class="co-actions">
+      <div class="co-methods" role="radiogroup" aria-label="Forma de pagamento">
+        <button type="button" class="co-method" data-method="pix" aria-pressed="false">Pix</button>
+        <button type="button" class="co-method" data-method="card" aria-pressed="false">Cartão</button>
+      </div>
+
+      <!-- PIX -->
+      <section id="pixPanel" class="co-panel" hidden aria-live="polite">
+        <p class="co-hint">
+          Realize o pagamento do Pix para liberar o PDF das aulas.
+        </p>
+        <div class="co-pixwrap">
+          <img class="co-qr" src="{% static 'img/pix_qr.png' %}" alt="QR Code Pix" width="220" height="220">
+          <div class="co-pixcode">
+            <textarea id="pixCode" readonly>00020101021226830014br.gov.bcb.pix2551qrcodesuaperna.com/pag?id=EXEMPLO-TRANSACAO5204000053039865802BR5920Dedilhando Cursos6009SaoPaulo62070503***6304ABCD</textarea>
+            <button type="button" class="co-btn-outline" id="copyPix">Copiar código Pix</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARTÃO -->
+      <section id="cardPanel" class="co-panel" hidden aria-live="polite">
+        <!-- Form APENAS dos campos do cartão -->
+        <form id="cardForm" class="co-cardform" novalidate>
+          <div class="co-field">
+            <label for="ccName">Nome impresso no cartão</label>
+            <input id="ccName" required placeholder="Nome completo">
+          </div>
+
+          <div class="co-field">
+            <label for="ccNumber">Número do cartão</label>
+            <input id="ccNumber" inputmode="numeric" pattern="[0-9 ]{16,22}" required placeholder="•••• •••• •••• ••••">
+          </div>
+
+          <div class="co-fieldrow">
+            <div class="co-field">
+              <label for="ccExpiry">Validade (MM/AA)</label>
+              <input id="ccExpiry" inputmode="numeric" pattern="[0-9/]{4,5}" required placeholder="MM/AA">
+            </div>
+            <div class="co-field">
+              <label for="ccCvv">CVV</label>
+              <input id="ccCvv" inputmode="numeric" pattern="[0-9]{3,4}" required placeholder="CVV">
+            </div>
+          </div>
+        </form>
+
+        <!-- Form de CONFIRMAÇÃO (separado; só aparece no cartão) -->
+        <form id="payForm" class="co-confirm">
+          <input type="hidden" name="method" id="payMethod" value="">
+          <button type="submit" class="co-btn-primary" disabled id="paySubmit">Confirmar pagamento</button>
+        </form>
+      </section>
+      <div class="co-status" id="coStatus" aria-live="polite"></div>
+    </div>
+    <div class="co-success" id="coSuccess" hidden>
+      <div class="ok">✅ Pagamento realizado com sucesso!</div>
+      <p id="genMsg">Gerando PDF…</p>
+      <a class="co-btn-primary" id="downloadBtn" href="/midia/aulas_iniciante.pdf" download hidden>Baixar PDF</a>
+    </div>
+  </section>
+
+  <script src="{% static 'js/checkout.js' %}"></script>
+</body>
+</html>

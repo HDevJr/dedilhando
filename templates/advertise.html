@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Anuncie Aqui – Dedilhando{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/advertise.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="ad-container">
+  <div class="ad-text">
+    <h2>Anuncie Aqui</h2>
+    <p>Alcance iniciantes e amantes de música no Brasil inteiro. Veja nossos espaços:</p>
+    <ul>
+      <li>Topo do site (banner principal)</li>
+      <li>Barra lateral (todas as páginas)</li>
+      <li>Entre conteúdo (aulas, posts)</li>
+      <li>Rodapé</li>
+    </ul>
+    <p>Solicite nosso mídia kit: <strong>contato.dedilhando@gmail.com</strong></p>
+  </div>
+
+  <div class="ad-image">
+    <img src="{% static 'img/anun.png' %}" alt="Espaço para Anunciar">
+  </div>
+</div>
+{% endblock %}

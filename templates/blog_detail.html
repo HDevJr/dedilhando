@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% load blog_extras %}
+
+{% block title %}{{ object.title }} – Blog{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+<article class="post">
+  <div class="post-body">
+    {% if object.body|has_cover_marker %}
+      {{ object.body|inject_cover:object.cover_image.url|safe }}
+    {% else %}
+      {{ object.body|safe }}
+    {% endif %}
+  </div>
+
+  <footer class="post-foot">
+    <a class="post-share"
+       href="https://wa.me/?text={{ request.build_absolute_uri|urlencode }}"
+       target="_blank" rel="noopener">Compartilhar</a>
+    <a class="post-back" href="{% url 'blog_list' %}">← Voltar ao Blog</a>
+  </footer>
+</article>
+{% endblock %}

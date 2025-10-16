@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Blog / Dicas – Dedilhando{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<header class="blog-header">
+  <h1 class="blog-title">Blog / Dicas</h1>
+</header>
+
+<section class="blog-grid">
+  {% for post in posts %}
+    <article class="blog-card">
+      {% if post.cover_image %}
+        <a href="{% url 'blog_detail' slug=post.slug %}" class="blog-thumb">
+          <img src="{{ post.cover_image.url }}" alt="{{ post.title }}">
+        </a>
+      {% endif %}
+
+      <div class="blog-card-body">
+        <a href="{% url 'blog_detail' slug=post.slug %}" class="blog-card-title">{{ post.title }}</a>
+
+        {% if post.excerpt %}
+          <p class="blog-excerpt">{{ post.excerpt }}</p>
+        {% else %}
+          <p class="blog-excerpt">{{ post.body|striptags|truncatechars:140 }}</p>
+        {% endif %}
+
+        <a class="blog-readmore" href="{% url 'blog_detail' slug=post.slug %}">Ler mais →</a>
+      </div>
+    </article>
+  {% empty %}
+    <div class="blog-empty">Sem posts ainda.</div>
+  {% endfor %}
+</section>
+
+{% if is_paginated %}
+<nav class="blog-pager" aria-label="Paginação">
+  {% if page_obj.has_previous %}
+    <a class="pager-btn" href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">← Anteriores</a>
+  {% endif %}
+  <span class="pager-current">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a class="pager-btn" href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">Próximos →</a>
+  {% endif %}
+</nav>
+{% endif %}
+
+{% endblock %}

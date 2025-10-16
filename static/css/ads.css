@@ -1,0 +1,68 @@
+:root {
+  --content-max: 1000px
+  --rail-w:      320px;
+  --rail-gap:    350px;
+  --header-h:    480px;
+}
+
+/* ===== Rails laterais fixos ===== */
+.ad-rail {
+  position: fixed;
+  top: calc(var(--header-h) + 12px);
+  width: var(--rail-w);
+  z-index: 5;
+}
+.ad-rail--left {
+  left: calc(50vw - (var(--content-max) / 2) - var(--rail-gap) - var(--rail-w));
+}
+.ad-rail--right {
+  right: calc(50vw - (var(--content-max) / 2) - var(--rail-gap) - var(--rail-w));
+}
+
+/* ===== Card do anúncio (moldura) ===== */
+
+.ad-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.86);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 12px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+.ad-content {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+.ad-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  border-radius: 10px;
+}
+.ad-rail .ad-frame {
+  width: 100%; height: 300px;
+}
+.ad-img-footer {
+  width: 100%;
+  height: 10rem;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+  max-height: 250px;
+  margin: 0 auto;
+}
+.ad-footer .ad-frame {
+  width: min(970px, 94vw);
+  padding: 8px;
+  margin: 0 auto;
+}
+

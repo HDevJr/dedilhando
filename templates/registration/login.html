@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <title>Entrar – Dedilhando</title>
+  <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <h1>Entrar</h1>
+
+    {% if messages %}
+      <div class="auth-messages">
+        {% for message in messages %}
+          <div class="auth-message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if form.errors %}
+      <div class="auth-error">Usuário ou senha incorretos.</div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="auth-field">
+        <label for="id_username">Usuário</label>
+        {{ form.username }}
+      </div>
+      <div class="auth-field">
+        <label for="id_password">Senha</label>
+        {{ form.password }}
+      </div>
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button type="submit" class="auth-btn">Entrar</button>
+    </form>
+
+    <p class="auth-links">
+      <a href="{% url 'password_reset' %}">Esqueci a senha</a> ·
+      <a href="{% url 'signup' %}">Criar conta</a>
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<div class="ad-frame" data-label="{{ label|default:s.title }}">
+  <div class="ad-frame__inner">
+    {% if s.html %}
+      {{ s.html|safe }}
+    {% elif s.image and s.link_url %}
+      <a href="{{ s.link_url }}" target="_blank" rel="sponsored noopener">
+        <img src="{{ s.image.url }}" alt="{{ s.title }}">
+      </a>
+    {% elif s.image %}
+        <img src="{{ s.image.url }}" alt="{{ s.title }}">
+    {% else %}
+
+      <div style="font-weight:700;color:#333;">{{ s.title }}</div>
+    {% endif %}
+  </div>
+</div>

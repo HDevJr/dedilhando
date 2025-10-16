@@ -1,0 +1,130 @@
+.lesson-header {
+  max-width: 1500px;
+  margin: 12px auto 10px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+.lesson-h2 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 35px;
+}
+.lesson-tabs {
+    display: flex;
+    gap: 8px;
+}
+.lesson-tabs .tab {
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #111;
+  background: rgba(255,255,255,.85);
+  font-size: 1.02rem;
+  transition: background .15s ease, color .15s ease;
+}
+.lesson-tabs .tab.active {
+  background: #1f2937; color: #fff;
+}
+.lesson-layout {
+  max-width: 1500px;
+  margin: 0 auto 24px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 18px;
+}
+.lesson-aside{
+  background: rgba(255,255,255,.85);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  border: 1px solid rgba(0,0,0,.06);
+  min-height: 620px;
+  max-height: calc(100vh - 180px);
+  overflow: auto;
+  padding: 10px;
+}
+.lesson-list {
+  list-style: none; margin: 0; padding: 0;
+}
+.lesson-item + .lesson-item {
+  margin-top: 8px;
+}
+.lesson-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  align-items: start;
+  text-align: left;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.lesson-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+  border-color: rgba(0,0,0,.14);
+}
+.play-ico {
+  color: #10b981;
+  margin-top: 2px;
+}
+.lesson-title {
+  color: #111;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.lesson-extra {
+  display: none;
+  color: #000000;
+  font-size: .98rem;
+  line-height: 1.45;
+  margin: 6px 0 0 32px;
+}
+.lesson-item.is-current .lesson-btn {
+  border-color: #10b981;
+  box-shadow: 0 8px 20px rgba(16,185,129,.12);
+}
+.lesson-item.is-current .lesson-extra {
+  display: block;
+}
+/* ================== PLAYER ================== */
+.player-title {
+  max-width: 1000px;
+  margin: 0 auto 8px;
+  padding-left: 4px;
+  font-weight: 700;
+  font-size: 1.55rem;
+  color: #000000;
+}
+.lesson-player .video-wrap {
+  max-width: 100%; margin: 0 auto;
+}
+.video-16by9{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0,0,0,.18);
+  background: #000;
+}
+.video-16by9 iframe{
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: 0;
+}
+.player-placeholder {
+  display: grid;
+  place-items: center;
+  color: #eee;
+  height: 100%;
+}

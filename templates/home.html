@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static media_tags %}
+{% block body_class %}page-home{% endblock %}
+{% block title %}Dedilhando – Comece a tocar hoje{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/ads.css' %}">
+{% endblock %}
+
+
+{% block content %}
+  <section class="home-hero card-wood" aria-labelledby="hero-title">
+    <h1 id="hero-title">Bem-vindo ao Dedilhando 🎸</h1>
+    <p>Vídeos e exercícios gratuitos para você aprender a tocar violão do zero.</p>
+    <a href="/aulas/?level=iniciante" class="btn-primary">Dê o play na sua evolução</a>
+  </section>
+
+    <!-- Vídeo de Introdução -->
+    <section class="video-wrap" aria-labelledby="intro-video-title">
+      <div class="video-16by9">
+        <iframe
+          src="{{ intro_video_url|youtube_embed }}"
+          title="Introdução ao curso Dedilhando"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+{% endblock %}

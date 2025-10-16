@@ -1,0 +1,35 @@
+[
+  {
+    "model": "ads.adspot",
+    "pk": 1,
+    "fields": {
+      "title": "Anúncio Lateral Esquerda",
+      "position": "rail_left",
+      "html": "<div style='background:#ffd700;padding:10px;text-align:center;border-radius:10px;'>RAIL LEFT 160×600</div>",
+      "active": true,
+      "created_at": "2025-09-23T16:00:00Z"
+    }
+  },
+  {
+    "model": "ads.adspot",
+    "pk": 2,
+    "fields": {
+      "title": "Anúncio Lateral Direita",
+      "position": "rail_right",
+      "html": "<div style='background:#90ee90;padding:10px;text-align:center;border-radius:10px;'>RAIL RIGHT 160×600</div>",
+      "active": true,
+      "created_at": "2025-09-23T16:00:00Z"
+    }
+  },
+  {
+    "model": "ads.adspot",
+    "pk": 3,
+    "fields": {
+      "title": "Anúncio Rodapé",
+      "position": "footer",
+      "html": "<div style='background:#ff7f7f;padding:14px;text-align:center;border-radius:12px;'>FOOTER 970×250</div>",
+      "active": true,
+      "created_at": "2025-09-23T16:00:00Z"
+    }
+  }
+]
