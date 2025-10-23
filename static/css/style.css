@@ -4,32 +4,26 @@ body {
 
   /* Gradiente suave amadeirado */
   background: linear-gradient(
-    180deg,
-    #dfc097 0%,
-    #d09c68 40%,
-    #ae6927 100%
+    333deg,
+    rgba(174, 105, 39, 1) 0%,
+    rgba(0, 0, 0, 1) 80%,
+    rgba(0, 0, 0, 1) 100%
   );
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: cover;
   color: #111;
 }
-html, body {
+html,
+body {
   min-height: 100svh;
   margin: 0;
   display: flex;
   flex-direction: column;
 }
-
 header {
-  background: #111;
-  color: #fff;
-  height: 100px;
-  position: relative;
-  display: flex;
-  align-items: center;
+  background-color: none !important;
 }
-
 .navbar-brand {
   position: absolute;
   left: 40px;
@@ -48,7 +42,7 @@ header {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%,-50%);
+  transform: translate(-50%, -50%);
   display: flex;
   gap: 20px;
   align-items: center;
@@ -59,12 +53,13 @@ header {
   color: #fff;
   font-weight: 600;
   padding: 6px 12px;
-  transition: color .2s ease;
+  transition: color 0.2s ease;
 }
 .main-nav a:hover {
   color: #f79400;
 }
-main, .page-main {
+main,
+.page-main {
   flex: 1;
   width: 100%;
   max-width: 1500px;
@@ -82,7 +77,7 @@ main, .page-main {
 .checkout-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.4);
+  background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(2px);
   display: grid;
   place-items: start center;
@@ -95,8 +90,8 @@ main, .page-main {
   border: 0;
   border-radius: 18px;
   background: transparent;
-  box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
 }
-.checkout-overlay[hidden]{
-  display:none; 
+.checkout-overlay[hidden] {
+  display: none;
 }

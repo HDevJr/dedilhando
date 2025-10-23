@@ -1,89 +1,103 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-br">
-<head>
-  {% load static %}
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% block title %}Dedilhando – Aprenda Violão{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
-  <link rel="stylesheet" href="{% static 'css/ads.css' %}">
-  <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+  <head>
+    {% load static %}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% block title %}Dedilhando – Aprenda Violão{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/ads.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/checkout.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}" />
 
-  {% block extra_css %}{% endblock %}
-</head>
-<body class="{% block body_class %}{% endblock %}">
-  <header>
-    <a class="navbar-brand d-flex align-items-center me-3" href="/">
-      <img src="{% static 'img/logo.png' %}" alt="Dedilhando Logo">
-    </a>
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <header>
+      <nav class="nav_section">
+        <div class="nav_icon">
+          <a href="/">
+            <img
+              class="nav_icon"
+              src="{% static 'img/logo.png' %}"
+              alt="Dedilhando Logo"
+            />
+          </a>
+        </div>
+        <div class="nav_bar">
+          <a href="/">Home</a>
+          <a href="/aulas/?level=iniciante">Aulas</a>
+          <a href="/exercicios/">Exercícios</a>
+          <a href="/blog/">Blog/Dicas</a>
+          <a href="/anuncie-aqui/">Anuncie Aqui</a>
+          {% if user.is_authenticated %}
+          <div class="div_compra">
+            <label for="openCart"
+              ><img
+                class="icon_compra"
+                src="{% static 'img/icon_compra.png' %}"
+                alt="icone compras"
+            /></label>
+            <button
+              style="display: none"
+              type="button"
+              id="openCart"
+              aria-label="Abrir carrinho"
+            ></button>
+            <span class="icon_compra_number">1</span>
+          </div>
+          <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="exit">Sair</button>
+          </form>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
 
-    <nav class="main-nav">
-      <a href="/">Home</a>
-      <a href="/aulas/?level=iniciante">Aulas</a>
-      <a href="/exercicios/">Exercícios</a>
-      <a href="/blog/">Blog/Dicas</a>
-      <a href="/anuncie-aqui/">Anuncie Aqui</a>
-      {% if user.is_authenticated %}
-        <button type="button" class="nav-cart-btn" id="openCart" aria-label="Abrir carrinho">
-        <!-- ícone carrinho -->
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-          <path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 .001 4.001A2 2 0 0 0 17 18ZM7.2 6l1.2 6.4a2 2 0 0 0 2 1.6h6.9a2 2 0 0 0 1.96-1.6L21 8H9.4l-.3-2H5V4h3a1 1 0 0 1 .98.8Z"/>
-        </svg>
-        <span class="cart-badge" id="cartCount">1</span>
-      </button>
-        <form action="{% url 'logout' %}" method="post" style="display:inline;">
-          {% csrf_token %}
-          <button type="submit" class="nav-link-like">Sair</button>
-        </form>
-      {% endif %}
-    </nav>
-  </header>
-
-  <!-- <div class="ad-rail ad-rail--left">{% include "partials/ad_rail_left.html" %}</div>
+    <!-- <div class="ad-rail ad-rail--left">{% include "partials/ad_rail_left.html" %}</div>
   <div class="ad-rail ad-rail--right">{% include "partials/ad_rail_right.html" %}</div> -->
 
-  <main class="page-main">
-    {% block content %}{% endblock %}
-  </main>
+    <main class="page-main">{% block content %}{% endblock %}</main>
 
-  <!-- <div class="ad-footer">{% include "partials/ad_footer.html" %}</div> -->
+    <!-- <div class="ad-footer">{% include "partials/ad_footer.html" %}</div> -->
 
-  <div id="checkoutOverlay" class="checkout-overlay" hidden>
-    <iframe class="checkout-frame" src="" title="Checkout"></iframe>
-  </div>
+    <div id="checkoutOverlay" class="checkout-overlay" hidden>
+      <iframe class="checkout-frame" src="" title="Checkout"></iframe>
+    </div>
 
-  <footer class="site-footer">© 2025 Dedilhando – Todos os direitos reservados.</footer>
+    <footer class="site-footer">
+      © 2025 Dedilhando – Todos os direitos reservados.
+    </footer>
 
+    <script>
+      (function () {
+        const overlay = document.getElementById("checkoutOverlay");
+        const frame = overlay?.querySelector("iframe");
+        const btn = document.getElementById("openCart");
 
-  <script>
-(function(){
-  const overlay = document.getElementById('checkoutOverlay');
-  const frame   = overlay?.querySelector('iframe');
-  const btn     = document.getElementById('openCart');
+        function openOverlay() {
+          if (!overlay || !frame) return;
+          frame.src = "/checkout/overlay/";
+          overlay.hidden = false;
+        }
+        function closeOverlay(ev) {
+          if (ev.target === overlay) {
+            overlay.hidden = true;
+            frame.src = "about:blank";
+          }
+        }
 
-  function openOverlay(){
-    if(!overlay || !frame) return;
-    frame.src = "/checkout/overlay/";
-    overlay.hidden = false;
-  }
-  function closeOverlay(ev){
-    if(ev.target === overlay){
-      overlay.hidden = true;
-      frame.src = "about:blank";
-    }
-  }
+        btn?.addEventListener("click", openOverlay);
+        overlay?.addEventListener("click", closeOverlay);
 
-  btn?.addEventListener('click', openOverlay);
-  overlay?.addEventListener('click', closeOverlay);
-
-  document.addEventListener('keydown', (e)=>{
-    if(e.key === 'Escape' && !overlay.hidden){
-      overlay.hidden = true;
-      frame.src = "about:blank";
-    }
-  });
-})();
-</script>
-
-</body>
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !overlay.hidden) {
+            overlay.hidden = true;
+            frame.src = "about:blank";
+          }
+        });
+      })();
+    </script>
+  </body>
 </html>
