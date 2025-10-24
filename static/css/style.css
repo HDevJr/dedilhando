@@ -1,18 +1,17 @@
+@import url('./reset.css');
 body {
+  overflow-x: hidden;
   margin: 0;
   font-family: system-ui, Arial, sans-serif;
-
-  /* Gradiente suave amadeirado */
-  background: linear-gradient(
-    333deg,
-    rgba(174, 105, 39, 1) 0%,
-    rgba(0, 0, 0, 1) 80%,
-    rgba(0, 0, 0, 1) 100%
-  );
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-size: cover;
-  color: #111;
+  background-image:
+   url("./../img/violaoBack.png"),
+    linear-gradient(333deg, rgba(174,105,39,1) 0%, rgba(0,0,0,1) 80%, rgba(0,0,0,1) 100%)
+   ;
+   background-repeat: no-repeat, no-repeat;
+   background-position: center,center;
+   background-attachment:fixed,scroll ;
+   background-size: contain;
+  min-height: 100dvh;
 }
 html,
 body {
@@ -21,9 +20,8 @@ body {
   display: flex;
   flex-direction: column;
 }
-header {
-  background-color: none !important;
-}
+
+
 .navbar-brand {
   position: absolute;
   left: 40px;
