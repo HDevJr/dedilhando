@@ -65,13 +65,8 @@ main,
   height: 100%;
 }
 .site-footer {
+  border-radius: 0px !important;
   text-align: center;
-  color: #fff;
-  background: rgba(0,0,0,.35);  
-  -webkit-backdrop-filter: blur(12px) saturate(1.05);
-  backdrop-filter: blur(12px) saturate(1.05);
-  border: 1px solid #ae6927;
-  padding: 1em 3em;
 }
 .checkout-overlay {
   position: fixed;
@@ -93,4 +88,14 @@ main,
 }
 .checkout-overlay[hidden] {
   display: none;
+}
+
+.glass{
+  border-radius: 16px;
+  color: #fff;
+  background: rgba(0,0,0,.35);  
+  -webkit-backdrop-filter: blur(12px) saturate(1.05);
+  backdrop-filter: blur(12px) saturate(1.05);
+  border: 1px solid #ae6927;
+  padding: 1em 3em;
 }

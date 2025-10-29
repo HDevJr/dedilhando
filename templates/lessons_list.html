@@ -21,20 +21,12 @@
 {% endblock %}
 
 {% block content %}
-<header class="lesson-header">
-  <h2 class="lesson-h2">Aulas</h2>
-  <nav class="lesson-tabs" aria-label="Níveis">
-    {% with lvl=request.GET.level|default:'level' %}
-      <a class="tab {% if lvl == 'iniciante' %}active{% endif %}" href="?level=iniciante">Iniciante</a>
-      <a class="tab {% if lvl == 'intermediario' %}active{% endif %}" href="?level=intermediario">Intermediário</a>
-      <a class="tab {% if lvl == 'avancado' %}active{% endif %}" href="?level=avancado">Avançado</a>
-    {% endwith %}
-  </nav>
-</header>
+
+
+
 
 {% with lvl=request.GET.level|default:'iniciante' %}
   {% if lvl == 'intermediario' or lvl == 'avancado' %}
-    <!-- SOMENTE EM BREVE para intermediário/avançado -->
     <div class="coming-soon" role="status" aria-live="polite">
       <h3>EM BREVE</h3>
       <p>As aulas deste nível estarão disponíveis em breve.</p>
@@ -42,39 +34,48 @@
   {% else %}
     <!-- Layout normal (Iniciante) -->
     <section class="lesson-layout">
-      <aside class="lesson-aside" aria-label="Lista de aulas">
-        <ul class="lesson-list">
-          {% for l in lessons %}
-          <li class="lesson-item {% if current_lesson and l.id == current_lesson.id %}is-current{% endif %}">
-            <button
-              type="button"
-              class="lesson-btn"
-              data-embed="{{ l.video_url|youtube_embed }}"
-              data-title="{{ l.title|escape }}"
-              data-desc="{{ l.description|default_if_none:''|escape }}" >
-              <svg class="play-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                <path d="M8 5v14l11-7z" fill="currentColor"/>
-              </svg>
-              <span class="lesson-title">{{ l.title }}</span>
-            </button>
-
-            {% if l.description %}
-              <div class="lesson-extra">{{ l.description }}</div>
-            {% endif %}
-          </li>
-          {% empty %}
-          <li class="lesson-empty">Nenhuma aula encontrada.</li>
-          {% endfor %}
-        </ul>
-      </aside>
-
-      <!-- Player -->
       <div class="lesson-player">
-        <!-- título visível do player -->
-        <div id="lessonTitle" class="player-title">
-          {% if current_lesson %}{{ current_lesson.title }}{% else %}Selecione uma aula{% endif %}
-        </div>
+          <div class="lesson-wrap">
+            <div id="lessonTitle" class="player-title">
+              {% if current_lesson %}{{ current_lesson.title }}{% else %}Selecione uma aula{% endif %}
+            </div>
+            <div class="lesson-tabs" aria-label="Níveis">
+              {% with lvl=request.GET.level|default:'level' %}
+                <a class="tab {% if lvl == 'iniciante' %}active{% endif %} glass" href="?level=iniciante">Iniciante</a>
+                <a class="tab {% if lvl == 'intermediario' %}active{% endif %} glass" href="?level=intermediario">Intermediário</a>
+                <a class="tab {% if lvl == 'avancado' %}active{% endif %} glass" href="?level=avancado">Avançado</a>
+              {% endwith %}
+            </div>
+          </div>
+      </div>
+      <div class="lessons">
+        <aside class=" glass lesson-aside  " aria-label="Lista de aulas">
+          <div class="lesson-aside__scroll">
+            <ul class="lesson-list ">
+              {% for l in lessons %}
+                <li class="lesson-item {% if current_lesson and l.id == current_lesson.id %}is-current{% endif %}">
+                    <button
+                      type="button"
+                      class="lesson-btn glass"
+                      data-embed="{{ l.video_url|youtube_embed }}"
+                      data-title="{{ l.title|escape }}"
+                      data-desc="{{ l.description|default_if_none:''|escape }}" >
+                      <svg class="play-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" fill="currentColor"/>
+                      </svg>
+                      <span class="lesson-title">{{ l.title }}</span>
+                  </button>
 
+                  {% if l.description %}
+                    <div class="lesson-extra">{{ l.description }}</div>
+                  {% endif %}
+                </li>
+              {% empty %}
+              <li class="lesson-empty">Nenhuma aula encontrada.</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </aside>
         <div class="video-wrap">
           <div class="video-16by9">
             <iframe
