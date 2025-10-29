@@ -29,9 +29,10 @@
 }
 .lessons{
   width: 100%;
+  height: auto;
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: start;
   justify-content: center;
   gap: 1em;
   padding-bottom: 2em;
@@ -40,16 +41,13 @@
 .lesson-aside{
   padding: 1em !important;
   width: 400px;
-  height: 500px;
+  height: 600px;
   box-sizing: border-box;
   scroll-behavior: smooth;
   box-shadow: -5px 10px 100px #ae6927;
   background-clip: padding-box;
   display: flex;
   padding-inline-end: calc(var(10px) + var(10px))
-  
-  
-  
 }
 
 .lesson-aside__scroll{
@@ -74,6 +72,12 @@
   justify-content: start;
   align-items: start;
   
+}
+.lesson-list{
+  display: flex;
+  flex-direction: column;
+  margin-right: 10px;
+  gap: 1em;
 }
 .lesson-btn:hover {
   transform: translateY(-1px);
@@ -126,6 +130,7 @@
 .video-16by9{
   position: relative;
   width: auto;
+  
   aspect-ratio: 16 / 9;
   border-radius: 12px;
   overflow: hidden;
