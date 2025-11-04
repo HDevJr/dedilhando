@@ -41,9 +41,9 @@
             </div>
             <div class="lesson-tabs" aria-label="Níveis">
               {% with lvl=request.GET.level|default:'level' %}
-                <a class="tab {% if lvl == 'iniciante' %}active{% endif %} glass" href="?level=iniciante">Iniciante</a>
-                <a class="tab {% if lvl == 'intermediario' %}active{% endif %} glass" href="?level=intermediario">Intermediário</a>
-                <a class="tab {% if lvl == 'avancado' %}active{% endif %} glass" href="?level=avancado">Avançado</a>
+                <a class="tab {% if lvl == 'iniciante' %}active{% endif %}" href="?level=iniciante">Iniciante</a>
+                <a class="tab {% if lvl == 'intermediario' %}active{% endif %} " href="?level=intermediario">Intermediário</a>
+                <a class="tab {% if lvl == 'avancado' %}active{% endif %} " href="?level=avancado">Avançado</a>
               {% endwith %}
             </div>
           </div>
@@ -60,12 +60,9 @@
                       data-embed="{{ l.video_url|youtube_embed }}"
                       data-title="{{ l.title|escape }}"
                       data-desc="{{ l.description|default_if_none:''|escape }}" >
-                      <svg class="play-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                        <path d="M8 5v14l11-7z" fill="currentColor"/>
-                      </svg>
+                      <img class="play-ico" src="../static/img/icon-lesson.png" alt="icon">
                       <span class="lesson-title">{{ l.title }}</span>
                   </button>
-
                   {% if l.description %}
                     <div class="lesson-extra">{{ l.description }}</div>
                   {% endif %}

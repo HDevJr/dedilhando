@@ -15,13 +15,18 @@
   font-weight: 700;
   padding: 10px 14px;
   border-radius: 10px;
-  color: #111;
-  background: rgba(255,255,255,.85);
+  color: #ffffff;
+  background:  #ae6927 ;
   font-size: 1.02rem;
   transition: background .15s ease, color .15s ease;
 }
 .lesson-tabs .tab.active {
-  background: #1f2937; color: #fff;
+  color: #fff;
+  background: rgba(0,0,0,.35);  
+  -webkit-backdrop-filter: blur(12px) saturate(1.05);
+  backdrop-filter: blur(12px) saturate(1.05);
+  border: 1px solid #ae6927;
+  box-shadow: 1px 5px 20px  #fff;
 }
 .lesson-layout {
   display: flex;
@@ -51,6 +56,7 @@
 }
 
 .lesson-aside__scroll{
+  padding: 2px 0 ;
   height: 100%;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -70,7 +76,8 @@
   width: 100%;
   display: flex;
   justify-content: start;
-  align-items: start;
+  align-items: center;
+  cursor: pointer;
   
 }
 .lesson-list{
@@ -82,16 +89,17 @@
 .lesson-btn:hover {
   transform: translateY(-1px);
   box-shadow: 0 8px 18px rgba(0,0,0,.10);
-  border-color: rgba(0,0,0,.14);
+  border-color: rgba(255, 255, 255, 0.595);
 }
 .play-ico {
-  color: #10b981;
-  margin-top: 2px;
+   width: 10px;
+   margin-right: 1em;
 }
 .lesson-title {
   color: #ffffff;
   font-size: 1rem;
   font-weight: 700;
+  text-align: center;
 }
 .lesson-extra {
   display: none;
@@ -101,8 +109,8 @@
   margin: 6px 0 0 32px;
 }
 .lesson-item.is-current .lesson-btn {
-  border-color: #10b981;
-  box-shadow: 0 8px 20px rgba(16,185,129,.12);
+  border-color: rgba(255, 255, 255, 0.595);
+  background-color:#ae682783;
 }
 .lesson-item.is-current .lesson-extra {
   display: block;
